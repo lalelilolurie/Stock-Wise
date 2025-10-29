@@ -1,0 +1,191 @@
+/* dashboard.css - Achromatic + Soft Pink Style */
+
+/* Root Variables for easy color changes */
+:root {
+    --color-primary-light: #fbe9ee; /* Very light pink for backgrounds/accents */
+    --color-primary: #e91e63; /* Soft Pink */
+    --color-primary-dark: #c2185b; /* Deeper Pink */
+    --color-text-dark: #333333; /* Dark Grey for text */
+    --color-text-medium: #555555; /* Medium Grey for secondary text */
+    --color-text-light: #999999; /* Light Grey for subtle text */
+    --color-background-light: #f8f8f8; /* Light grey background */
+    --color-background-card: #ffffff; /* White card background */
+    --color-border: #e0e0e0; /* Light grey border */
+    --color-hover-grey: #f0f0f0; /* Very light grey for hover */
+    --color-black: #000000;
+    --color-white: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Modern sans-serif */
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background-light);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'MuseoModerno', sans-serif; /* Distinct heading font */
+    color: var(--color-black);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+/* TOPBAR */
+header.topbar {
+    background-color: var(--color-white); /* White topbar */
+    color: var(--color-text-dark); /* Dark text for contrast */
+    padding: 15px 30px; /* Slightly more padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+    border-bottom: 1px solid var(--color-border);
+}
+
+header.topbar .logo h2 {
+    color: var(--color-text-dark); /* Dark logo text */
+    margin: 0;
+    font-size: 1.8rem; /* Slightly larger */
+}
+
+header.topbar nav a {
+    color: var(--color-text-medium); /* Medium grey links */
+    margin-left: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+header.topbar nav a:hover {
+    color: var(--color-primary); /* Pink on hover */
+    text-decoration: none; /* No underline, color change is enough */
+}
+
+/* Container layout */
+.container {
+    display: flex;
+    min-height: calc(100vh - 80px); /* Adjust based on topbar height */
+}
+
+/* SIDEBAR */
+aside.sidebar {
+    width: 240px; /* Slightly wider sidebar */
+    background-color: var(--color-black); /* Black sidebar */
+    color: var(--color-white);
+    padding: 30px 0; /* More vertical padding */
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex; /* Use flex for internal layout */
+    flex-direction: column;
+}
+
+aside.sidebar .logo { /* If you have a logo inside sidebar */
+    padding: 0 20px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle divider */
+    margin-bottom: 20px;
+}
+
+aside.sidebar .logo h2 {
+    color: var(--color-white);
+    font-size: 1.6rem;
+}
+
+aside.sidebar nav {
+    flex-grow: 1; /* Make nav take available space */
+}
+
+aside.sidebar nav a {
+    display: block;
+    color: rgba(255, 255, 255, 0.8); /* Slightly muted white */
+    padding: 12px 25px; /* More padding */
+    text-decoration: none;
+    font-weight: 400;
+    border-left: 4px solid transparent; /* For active indicator */
+    transition: all 0.3s ease;
+}
+
+aside.sidebar nav a.active {
+    background-color: var(--color-primary); /* Pink active background */
+    color: var(--color-white);
+    border-left-color: var(--color-primary); /* Pink left border */
+    font-weight: 600;
+}
+
+aside.sidebar nav a:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.1); /* Light hover background */
+    color: var(--color-white);
+    border-left-color: var(--color-primary); /* Pink border on hover */
+}
+
+/* MAIN CONTENT */
+main.main {
+    flex: 1;
+    padding: 30px; /* More padding */
+    background-color: var(--color-background-light); /* Consistent background */
+}
+
+/* CARDS */
+.card {
+    background-color: var(--color-background-card);
+    padding: 25px; /* More padding */
+    margin-bottom: 25px; /* More margin */
+    border-radius: 8px; /* Softer rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* More pronounced, but soft shadow */
+    border: 1px solid var(--color-border); /* Subtle border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hover effect */
+}
+
+.card:hover {
+    transform: translateY(-3px); /* Lift effect */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12); /* Enhanced shadow on hover */
+}
+
+.cards-row, .charts-row {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 25px; /* Consistent gap */
+}
+
+.cards-row .card, .charts-row .card {
+    flex: 1;
+    min-width: 280px; /* Ensure cards don't get too small */
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 40px; /* More space above footer */
+    padding: 20px;
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--color-border); /* Separator */
+    background-color: var(--color-background-card);
+}
+
+/* Utility / Specific Elements (e.g., for dashboard stats) */
+.card h3 {
+    color: var(--color-text-dark);
+    margin-bottom: 15px;
+    font-size: 1.25rem;
+}
+
+.card p {
+    color: var(--color-text-medium);
+}
+
+/* Example for a link or button in a card */
+.card .action-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.card .action-link:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}

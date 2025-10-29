@@ -1,0 +1,171 @@
+/* ============================================== */
+/* StockWise Login - Achromatic Style */
+/* ============================================== */
+
+/* --- Root Variables (Achromatic Focus) --- */
+:root {
+    --color-primary: #e91e63; /* Soft Pink for main actions */
+    --color-primary-dark: #c2185b; /* Deeper Pink for hover */
+
+    --color-text-dark: #2c3e50; /* Deep blue-grey for main text */
+    --color-text-medium: #7f8c8d; /* Medium Grey for subtle text */
+    --color-text-error: #e74c3c; /* Red for errors */
+    --color-text-success: #2ecc71; /* Green for success */
+
+    --color-background-body: #f4f6f9; /* Light grey background */
+    --color-background-card: #ffffff; /* White card background */
+
+    --color-border-light: #e9ecef; /* Very light grey border */
+    --color-border-medium: #dee2e6; /* Medium grey border */
+
+    --color-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* === Global Reset & Body === */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background-body);
+    color: var(--color-text-dark);
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* === Animations === */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* === Login Card Container === */
+.login-container {
+    background-color: var(--color-background-card);
+    max-width: 400px;
+    width: 90%;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--color-shadow);
+    border: 1px solid var(--color-border-light);
+    /* Apply initial load animation */
+    opacity: 0; /* Hidden initially (this needs body centered element) */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.login-container h2 {
+    text-align: center;
+    font-family: 'MuseoModerno', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: var(--color-text-dark);
+}
+
+/* === Message Styles === */
+.message {
+    text-align: center;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.message.error {
+    color: var(--color-text-error);
+    background-color: rgba(231, 76, 60, 0.1);
+    border: 1px solid var(--color-text-error);
+}
+
+.message.status {
+    color: var(--color-text-success);
+    background-color: rgba(46, 204, 113, 0.1);
+    border: 1px solid var(--color-text-success);
+}
+
+/* === Form Styles === */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-form label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    /* Adjusted vertical padding from 12px to 11px to better center text */
+    padding: 11px 15px; 
+    border-radius: 8px;
+    border: 1px solid var(--color-border-medium);
+    font-size: 1rem;
+    width: 100%;
+    /* Ensure sizing is predictable */
+    box-sizing: border-box; 
+    /* Add transition for smooth focus effect */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-form input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.2); /* Increased alpha for better visibility */
+}
+
+/* === Button Styles (Accent Pink) === */
+.login-button {
+    padding: 12px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    /* Add transition for hover and active state */
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+.login-button:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.login-button:active {
+    /* Subtle press down effect */
+    transform: scale(0.98);
+}
+
+/* === Footer Links === */
+.footer-links {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    color: var(--color-text-medium);
+}
+
+.footer-links a {
+    color: var(--color-text-medium);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary); /* Pink on hover for links */
+    text-decoration: underline;
+}

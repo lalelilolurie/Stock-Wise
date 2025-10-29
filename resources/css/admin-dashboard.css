@@ -1,0 +1,357 @@
+/* ============================================== */
+/* StockWise Dashboard - PURE Achromatic with subtle Pink Accent */
+/* ============================================== */
+
+/* --- Root Variables (Achromatic Focus) --- */
+:root {
+    --color-primary: #e91e63; /* Soft Pink for main actions */
+    --color-primary-dark: #c2185b; /* Deeper Pink for hover */
+    --color-primary-light-bg: #fbe9ee; /* Very light pink background */
+
+    --color-text-dark: #2c3e50; /* Deep blue-grey for main text */
+    --color-text-medium: #7f8c8d; /* Medium Grey for secondary text */
+    --color-text-light: #bdc3c7; /* Very light grey for subtle text */
+
+    --color-background-body: #f4f6f9; /* Light grey background for the page */
+    --color-background-card: #ffffff; /* White card background */
+    --color-background-header-footer: #ffffff; /* White for header/footer */
+    --color-background-table-header: #f8f9fa; /* Slightly off-white for table headers */
+
+    --color-border-light: #e9ecef; /* Very light grey border */
+    --color-border-medium: #dee2e6; /* Medium grey border */
+
+    --color-shadow-light: rgba(0, 0, 0, 0.04);
+    --color-shadow-medium: rgba(0, 0, 0, 0.08);
+
+    --color-hover-bg: #f8f9fa; /* Light background on hover */
+    --color-focus-outline: rgba(233, 30, 99, 0.3); /* Pink outline for focus */
+}
+
+/* === Reset & Fonts === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--color-background-body);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'MuseoModerno', sans-serif;
+    color: var(--color-text-dark); /* Headings are dark grey */
+}
+
+/* === TOPBAR === */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-background-header-footer);
+    color: var(--color-text-dark);
+    padding: 15px 40px;
+    box-shadow: 0 2px 5px var(--color-shadow-light);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.topbar .logo h2 {
+    color: var(--color-text-dark);
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.topbar .nav-links a {
+    color: var(--color-text-medium);
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.topbar .nav-links a:hover {
+    color: var(--color-text-dark); /* Darken on hover */
+    text-decoration: none;
+}
+
+.topbar .logout button {
+    background: none;
+    border: none;
+    color: var(--color-text-medium);
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.topbar .logout button:hover {
+    color: var(--color-primary); /* Pink on hover for logout, as it's an action */
+}
+
+/* === MAIN LAYOUT === */
+.main {
+    display: flex;
+    min-height: calc(100vh - 65px);
+}
+
+/* === DASHBOARD SECTION === */
+.dashboard {
+    flex: 1;
+    padding: 30px 40px;
+}
+
+/* === Cards Row === */
+.dashboard-summary {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.card {
+    flex: 1 1 200px;
+    background-color: var(--color-background-card);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--color-shadow-light);
+    border: 1px solid var(--color-border-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--color-shadow-medium);
+}
+
+.card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: var(--color-text-medium);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card .value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-text-dark); /* Values are dark text */
+}
+
+/* Color variants - These should now be achromatic! */
+.card.red, .card.blue, .card.yellow { /* Neutralize these backgrounds */
+    background-color: var(--color-background-card); /* Back to white/default */
+    color: var(--color-text-dark); /* Default text color */
+}
+.card.red h3, .card.red .value,
+.card.blue h3, .card.blue .value,
+.card.yellow h3, .card.yellow .value {
+    color: var(--color-text-dark); /* Ensure text is dark */
+}
+
+/* Add a very subtle border/shadow distinction if needed for cards */
+.card.red { border-left: 5px solid var(--color-border-medium); } /* Subtle left border */
+.card.blue { border-left: 5px solid var(--color-border-medium); }
+.card.yellow { border-left: 5px solid var(--color-border-medium); }
+
+/* New Adjustment Button */
+.new-adjustment-btn {
+    background-color: var(--color-primary); /* Pink primary button */
+    color: var(--color-white);
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px var(--color-primary-light-bg); /* Soft pink shadow */
+}
+
+.new-adjustment-btn:hover {
+    background-color: var(--color-primary-dark);
+    box-shadow: 0 6px 15px var(--color-primary-light-bg);
+}
+
+/* === STOCK HISTORY TABLE === */
+.stock-history {
+    margin-top: 30px;
+    background-color: var(--color-background-card);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--color-shadow-light);
+}
+
+.stock-history h2 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: var(--color-text-dark);
+    font-weight: 600;
+}
+
+.stock-history table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.stock-history th,
+.stock-history td {
+    padding: 15px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 0.9rem;
+    color: var(--color-text-dark);
+}
+
+.stock-history th {
+    background-color: var(--color-background-table-header);
+    font-weight: 600;
+    color: var(--color-text-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.stock-history tr:last-child td {
+    border-bottom: none;
+}
+
+.stock-history tbody tr:hover {
+    background-color: var(--color-hover-bg);
+}
+
+.stock-history .no-records {
+    text-align: center;
+    padding: 30px;
+    color: var(--color-text-medium);
+    font-size: 1rem;
+}
+
+
+/* === MODAL === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65); /* Darker overlay */
+    z-index: 1000;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    max-width: 90%;
+    background: var(--color-white);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 1001;
+}
+
+.modal.hidden, .modal-overlay.hidden {
+    display: none;
+}
+
+.modal h2 {
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    color: var(--color-text-dark);
+    border-bottom: 1px solid var(--color-border-light);
+    padding-bottom: 10px;
+}
+
+.modal label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border-medium);
+    font-size: 1rem;
+    color: var(--color-text-dark);
+    background-color: var(--color-background-card);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.modal input:focus,
+.modal select:focus,
+.modal textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-focus-outline);
+}
+
+.modal textarea {
+    resize: vertical;
+    height: 80px;
+}
+
+.inputs-row {
+    display: flex;
+    gap: 15px;
+}
+
+.inputs-row > * {
+    flex: 1;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.modal-actions button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#cancelBtn {
+    background-color: var(--color-border-medium);
+    color: var(--color-text-dark);
+}
+
+#cancelBtn:hover {
+    background-color: var(--color-text-light);
+}
+
+#processBtn {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+#processBtn:hover {
+    background-color: var(--color-primary-dark);
+}
+
+/* === FOOTER === */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    color: var(--color-text-medium);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--color-border-light);
+    background-color: var(--color-background-header-footer);
+}

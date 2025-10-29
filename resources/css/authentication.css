@@ -1,0 +1,215 @@
+/* ============================================== */
+/* StockWise Authentication - Two-Column Achromatic Style */
+/* ============================================== */
+
+/* --- Root Variables (Achromatic Focus) --- */
+:root {
+    --color-primary: #e91e63; /* Soft Pink for main actions */
+    --color-primary-dark: #c2185b; /* Deeper Pink for hover */
+
+    --color-text-dark: #2c3e50; /* Deep blue-grey for main text */
+    --color-text-medium: #7f8c8d; /* Medium Grey for subtle text */
+    --color-text-error: #e74c3c; /* Red for errors */
+    --color-text-success: #2ecc71; /* Green for success */
+
+    --color-background-body: #f4f6f9; /* Light grey background */
+    --color-background-card: #ffffff; /* White card background */
+
+    --color-border-light: #e9ecef; /* Very light grey border */
+    --color-border-medium: #dee2e6; /* Medium grey border */
+
+    --color-shadow: rgba(0, 0, 0, 0.15);
+}
+
+/* === Global Reset & Body === */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-background-body);
+    color: var(--color-text-dark);
+    line-height: 1.5;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* === Animations === */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Main Container (Two-Column Layout) === */
+.container {
+    display: flex;
+    max-width: 900px;
+    width: 95%;
+    min-height: 500px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px var(--color-shadow);
+    overflow: hidden;
+    background-color: var(--color-background-card);
+    animation: fade-in-up 0.8s ease-out forwards;
+}
+
+/* --- LEFT SIDE (Branding/Info) --- */
+.left {
+    flex: 1;
+    background-color: var(--color-text-dark); /* Dark gray background */
+    color: var(--color-background-card); /* White text */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.left .stockwise-text {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    font-family: 'MuseoModerno', sans-serif;
+    letter-spacing: 2px;
+}
+
+.left h3 {
+    color: var(--color-border-light); /* Light gray subtitle */
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1.4;
+}
+
+/* --- RIGHT SIDE (Form) --- */
+.right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.signup-box {
+    width: 100%;
+    max-width: 350px;
+}
+
+.signup-box h2 {
+    text-align: left;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: var(--color-text-dark);
+}
+
+/* Status Messages */
+.signup-box p[style="color:green;"] {
+    color: var(--color-text-success) !important;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* Form Styling */
+.signup-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.signup-box label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+    margin-bottom: 5px;
+}
+
+.signup-box input[type="email"] {
+    /* Reusing clean input style */
+    padding: 11px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border-medium);
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.signup-box input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.2);
+}
+
+/* Button Styling */
+.login-btn {
+    padding: 12px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 5px;
+}
+
+.login-btn:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+/* Footer Link */
+.signup-box p {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--color-text-medium);
+}
+
+.signup-box a {
+    color: var(--color-text-medium);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.signup-box a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* === RESPONSIVENESS (Single Column for Mobile) === */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        border-radius: 12px;
+        min-height: unset;
+    }
+
+    .left {
+        padding: 30px;
+        text-align: center;
+        align-items: center;
+    }
+    
+    .right {
+        padding: 30px;
+    }
+
+    .left .stockwise-text {
+        font-size: 2rem;
+    }
+    
+    .left h3 {
+        font-size: 1.2rem;
+    }
+}
