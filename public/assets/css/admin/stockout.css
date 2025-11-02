@@ -1,0 +1,258 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #ffffff;
+  transition: opacity 0.2s ease;
+  margin-bottom: 20px;
+  position: relative;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* Fade transition overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+body.fade-out::before {
+  opacity: 1;
+}
+body.fade-out {
+  opacity: 0.7;
+}
+
+/* ====== TOPBAR ====== */
+.topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 3px 40px;
+  border-bottom: 2px solid #ffb8e8;
+  position: relative;
+}
+
+/* Center the nav using absolute positioning */
+.topbar .nav-links {
+  position: absolute;
+  left: 60%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 110px; /* adjust spacing between links */
+}
+
+.topbar .nav-links a {
+  text-decoration: none;
+  color: #5a004f;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.topbar .nav-links a:hover {
+  color: #fe65c9;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.topbar .logo img {
+  height: 45px;
+  width: auto;
+  margin-left: -10px;
+}
+
+/* ================================
+   CONTAINER + SIDEBAR
+================================ */
+.container {
+  display: flex;
+  min-height: calc(100vh - 65px);
+}
+
+.sidebar {
+  background-color: #ffa7cc;
+  color: white;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1.5rem 1rem;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+  font-size: 15px;
+}
+
+.sidebar nav a img {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar nav a:hover {
+  background-color: #ffb8e8;
+}
+
+.sidebar nav a.active {
+  background-color: #ff83b6;
+}
+
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+  font-size: 15px;
+  margin-top: auto;
+}
+.logout:hover {
+  background-color: #ffb8e8;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+.main {
+  flex: 1;
+  background-color: #fff0f8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.layout {
+  display: flex;
+}
+.main-content {
+  flex: 1;
+  padding: 2rem;
+}
+
+/* Header section */
+.header {
+  padding: 30px;
+  background: #fff0f8; /* subtle background tint */
+  overflow-y: auto; /* makes content scrollable */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-family: 'MuseoModerno', sans-serif;
+  font-size: 2.3rem;
+  color: #7a0050;
+  margin-bottom: 20px;
+}
+
+.filter {
+  padding: 8px 12px;
+  width: 250px;
+  border: 1.5px solid #ff83b6;
+  border-radius: 6px;
+  color: #454545;
+  background: #fff;
+  font-weight: 500;
+}
+
+/* ================================
+   CHART SECTION
+================================ */
+.chart-container {
+  background: #fff;
+  padding: 20px;
+  border-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgb(255, 222, 240);
+  margin: 30px auto 50px auto;
+  max-width: 800px;
+  height: 480px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.chart-header label {
+  color: #7a0050;
+  font-weight: 600;
+}
+
+.chart-header input[type="week"] {
+  padding: 6px 10px;
+  border: 1px solid #ff83b6;
+  border-radius: 5px;
+  color: #7a0050;
+  font-weight: 500;
+}
+
+.chart-header button {
+  padding: 6px 14px;
+  background-color: #ff7cbf;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+.chart-header button:hover {
+  background-color: #ff52a8;
+}
+
+.chart-container canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ================================
+   FOOTER
+================================ */
+footer {
+  text-align: center;
+  font-size: 10px;
+  color: #7c0070;
+  padding: 8px;
+  background: #ffffff;
+  border-top: 2px solid #ffb8e8;
+  
+  /* New rules for sticking to bottom */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}

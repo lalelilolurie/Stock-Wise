@@ -1,0 +1,559 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #ffffff;
+  transition: opacity 0.2s ease;
+  margin-bottom: 20px;
+  position: relative;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* Fade transition overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+body.fade-out::before {
+  opacity: 1;
+}
+
+body.fade-out {
+  opacity: 0.7;
+}
+
+/* ====== TOPBAR ====== */
+.topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 3px 40px;
+  border-bottom: 2px solid #ffb8e8;
+  position: relative;
+}
+
+/* Center the nav using absolute positioning */
+.topbar .nav-links {
+  position: absolute;
+  left: 60%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 110px; /* adjust spacing between links */
+}
+
+.topbar .nav-links a {
+  text-decoration: none;
+  color: #5a004f;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.topbar .nav-links a:hover {
+  color: #fe65c9;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.topbar .logo img {
+  height: 45px;
+  width: auto;
+  margin-left: -10px;
+}
+
+/* ====== MAIN CONTAINER ====== */
+.container {
+  display: flex;
+  height: calc(100vh - 65px); /* subtract topbar height */
+}
+
+/* ====== SIDEBAR ====== */
+.sidebar {
+  background-color: #ffa7cc;
+  color: white;
+  width: 200px;
+  position: sticky;
+  top: 65px;                /* stays below your navbar (65px tall) */
+  align-self: flex-start;
+  min-height: calc(100vh - 65px);  /* fills remaining height under navbar */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+}
+
+/* USER PROFILE */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1.5px solid white;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.user-profile img:first-child {
+  width: 35px;
+  height: 35px;
+  border-radius: 5%;
+  object-fit: cover;
+}
+
+.user-profile img.profile-button {
+  margin-left: 30px;
+  margin-top: 10px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.user-profile img.profile-button:hover {
+  transform: scale(1.1); 
+}
+
+.user-profile span {
+  font-weight: 500;
+  color: white;
+}
+
+/* SIDEBAR NAVIGATION */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* space between icon and text */
+  text-decoration: none;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+  font-size: 15px;
+}
+
+.sidebar nav a img {
+  width: 18px;  /* adjust icon size */
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Normal hover effect */
+.sidebar nav a:hover {
+  background-color: #ffb8e8;
+}
+
+/* Active page highlight */
+.sidebar nav a.active {
+  background-color: #FF83B6; /* same as hover color */
+}
+
+/* LOGOUT BUTTON */
+.logout {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+  font-size: 15px;
+  justify-content: flex-start; /* align left like the others */
+  gap: 10px;
+  background-color: transparent; /* match sidebar background */
+  
+}
+
+.logout:hover {
+  background-color: #ffb8e8;
+}
+
+.logout.active {
+  background-color: #FF83B6; /* keeps it highlighted when active */
+}
+
+.logout img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* ====== MAIN SECTION ====== */
+.main {
+  flex: 1;
+  background-color: #fff0f8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.layout {
+  display: flex;
+}
+.main-content {
+  flex: 1;
+  padding: 2rem;
+}
+
+/* ===== PRODUCTS SECTION ===== */
+
+.main-content {
+  padding: 30px;
+  background: #fff0f8; /* subtle background tint */
+  height: calc(100vh - 120px); /* fit between header and footer */
+  overflow-y: auto; /* makes content scrollable */
+}
+
+.main-content h1 {
+  font-family: 'MuseoModerno', sans-serif;
+  font-size: 2.3rem;
+  color: #7a0050;
+  margin-bottom: 20px;
+}
+
+/* Product Container */
+.product-section {
+  background-color: #ffffff;
+  border: 1.5px solid #810947;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+/* Header (Title + Add Button) */
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.product-header h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: #6a0040;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-header h2 img {
+  width: 22px;
+  height: 22px;
+}
+
+.add-product-btn {
+  background: linear-gradient(to right, #FB70A3, #E890F7);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  padding: 10px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* space between icon and text */
+  transition: 0.3s ease;
+}
+
+.add-product-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.add-product-btn:hover {
+  background-color: #ff5c9b;
+}
+
+/* Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+}
+
+th, td {
+  border: 1.5px solid #810947;
+  text-align: center;
+  padding: 10px;
+}
+
+th {
+  background-color: #ffffff;
+  color: #810947;
+  font-weight: 600;
+}
+
+td img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+table tbody td {
+  color: #000000;
+}
+
+/* === MODAL TEXT STYLING === */
+.modal h2 {
+  font-family: 'MuseoModerno', sans-serif;
+  font-size: 24px;
+  color: #810947;
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+/* Labels and inputs use Poppins */
+.modal label,
+.modal input,
+.modal textarea,
+.modal select {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  color: #810947; /* dark gray text */
+  text-align: left;
+  display: block;
+}
+
+/* Placeholder text color */
+.modal input::placeholder,
+.modal textarea::placeholder {
+  color: #9ca3af; /* soft gray placeholder */
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Optional: make form spacing consistent */
+.modal form {
+  text-align: left;
+}
+
+.modal label {
+  margin-top: 10px;
+  margin-bottom: 4px;
+  display: block;
+  font-weight: 500;
+}
+
+/* ACTION ICONS */
+.action-icon {
+  display: inline-flex;       /* align icon and text horizontally */
+  align-items: center;        /* vertically center icon and text */
+  gap: 5px;                   /* space between icon and text */
+  text-decoration: none;      /* remove underline */
+  color: #810947;             /* text color */
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: 10px;         /* space between buttons */
+  transition: color 0.2s ease;
+}
+
+.action-icon img {
+  width: 16px;                /* uniform icon size */
+  height: 16px;
+}
+
+.action-icon:hover {
+  color: #c71585;             /* color change on hover */
+}
+
+/* ================================
+   FOOTER
+================================ */
+footer {
+  text-align: center;
+  font-size: 10px;
+  color: #7c0070;
+  padding: 8px;
+  background: #ffffff;
+  border-top: 2px solid #ffb8e8;
+  
+  /* New rules for sticking to bottom */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.hidden { display: none; }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      z-index: 20;
+      width: 500px;
+      text-align: center;
+      font-family: "Poppins", sans-serif;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .modal input, .modal textarea {
+      width: 100%;
+      margin: 5px 0 10px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    /* DELETE MODAL TEXT */
+    #deleteModal h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    color: #000000;
+    text-align: center;
+    }
+
+    .save-btn, .cancel-btn, .delete-btn {
+  padding: 8px 16px;
+  width: 150px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease; /* smooth transition for hover/active */
+}
+
+/* Default colors */
+.save-btn { background: #ff5fa2; color: #fff; }
+.cancel-btn { background: #810947; color: #fff; }
+.delete-btn { background: #F04B5C; color: #fff; }
+
+/* Hover effect */
+.save-btn:hover { background: #ff3f84; }
+.cancel-btn:hover { background: #600735; }
+.delete-btn:hover { background: #d9384d; }
+
+/* Active (clicking) effect */
+.save-btn:active { transform: scale(0.97); background: #e63678; }
+.cancel-btn:active { transform: scale(0.97); background: #4d052f; }
+.delete-btn:active { transform: scale(0.97); background: #c42f44; }
+
+/* Focus effect for keyboard navigation */
+.save-btn:focus, .cancel-btn:focus, .delete-btn:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* 🔵 General button style */
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+/* 🟢 Add / Save buttons */
+.save-btn,
+.add-product-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.save-btn:hover,
+.add-product-btn:hover {
+  background-color: #218838;
+  transform: scale(1.03);
+}
+
+/* 🟡 Edit button */
+.edit-btn {
+  background-color: #57a3ff;
+  color: #ffffff;
+  width: 75px;
+  padding: 6px 10px;       /* smaller button */
+  font-size: 14px;         /* smaller text */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-block;   /* keep inline */
+  white-space: nowrap;     /* prevent wrapping */
+}
+
+.edit-btn:hover {
+  background-color: #2a81ec;
+  transform: scale(1.03);
+}
+
+/* 🔴 Delete button */
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+  width: 75px;
+  padding: 6px 10px;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+  transform: scale(1.03);
+}
+
+/* 🔧 Keep buttons aligned in same line */
+td button {
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* ⚫ Cancel button */
+.cancel-btn {
+  background-color: #dc3545;
+  color: white;
+  width: 75px
+}
+
+.cancel-btn:hover {
+  background-color: #c82333;
+  transform: scale(1.03);
+}

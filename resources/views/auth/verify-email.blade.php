@@ -2,17 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="{{ asset('assets/images/FAVICON.png') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Verify Your Email | StockWise</title>
-  <link rel="stylesheet" href="{{ asset('authentication.css') }}">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ asset('assets/css/auth.css') }}">
 </head>
+
 <body>
   <div class="container">
+    <!-- LEFT SIDE -->
     <div class="left">
-      <h1 class="stockwise-text">STOCKWISE</h1>
-      <h3>Almost there!</h3>
-    </div>
+      <div class="welcome-text">
+        <h3>WELCOME BACK TO</h3>
+        <h1 class="stockwise-text">STOCKWISE</h1>
+      </div>
+      <img src="{{ asset('assets/images/Authentication.png') }}" alt="Authentication Image" class="auth-image">
+  </div>
 
     <div class="right">
+      <h1 class="stockwise-text">STOCKWISE</h1>
+      <h3>Almost there!</h3>
       <div class="signup-box">
         <h2>Email Verification</h2>
 

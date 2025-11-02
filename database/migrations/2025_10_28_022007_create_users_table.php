@@ -9,20 +9,22 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-   public function up(): void
+    public function up(): void
     {
-    Schema::create('users', function (Blueprint $table) {
-        $table->id();
-        $table->string('fullname'); // changed from 'name' → 'fullname'
-        $table->string('username')->unique();
-        $table->string('email')->unique();
-        $table->timestamp('email_verified_at')->nullable();
-        $table->string('password');
-        $table->tinyInteger('user_type')->default(2); // 1 = admin, 2 = staff
-        $table->rememberToken();
-        $table->timestamps();
-    });
+        if (!Schema::hasTable('users')) {  // 👈 Add this line
+            Schema::create('users', function (Blueprint $table) {
+                $table->id();
+                $table->string('fullname'); // changed from 'name' → 'fullname'
+                $table->string('username')->unique();
+                $table->string('email')->unique();
+                $table->timestamp('email_verified_at')->nullable();
+                $table->string('password');
+                $table->tinyInteger('user_type')->default(2); // 1 = admin, 2 = staff
+                $table->rememberToken();
+                $table->timestamps();
+            });
         }
+    }
 
 
     /**

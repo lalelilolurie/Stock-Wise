@@ -1,0 +1,242 @@
+@font-face {
+  font-family: 'Museo Moderno';
+  src: url('MuseoModerno-Regular.ttf') format('truetype');
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('Poppins-Medium.ttf') format('truetype');
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body, html {
+  height: 100%;
+  width: 100%;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* LEFT SIDE */
+.left {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  flex: 0 0 auto;
+}
+
+.left .auth-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: auto;
+  min-width: 450px;
+  max-width: 600px;
+  height: 100%;
+  object-fit: cover; /* keeps aspect ratio */
+}
+
+
+/* WELCOME TEXT */
+.welcome-text {
+  position: absolute;
+  top: 40px;
+  left: 35px;
+  color: #6b0033;
+  z-index: 2;
+}
+
+.welcome-text h3 {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.welcome-text .stockwise-text {
+  font-family: 'Museo Moderno', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  letter-spacing: 2px;
+  color: #6b0033;
+  z-index: 11;
+}
+
+/* RIGHT SIDE */
+.right {
+  flex: 1;
+  background: #FFC2DB;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CONTAINER BOX */
+.login-box {
+  background: rgba(255, 255, 255, 0.6);
+  margin-left: 400px; /* aligns LOGIN title with STOCKWISE */
+  padding: 30px 40px; /* reduced top padding */
+  border-radius: 20px;
+  width: 400px;
+  height: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.login-box h2 {
+  color: #6b0033;
+  text-align: left;
+  margin-bottom: 25px;
+  font-weight: 700; /* bold */
+  font-size: 26px;
+}
+/* CONTAINER BOX */
+.signup-box {
+  background: rgba(255, 255, 255, 0.6);
+  margin-left: 400px; /* aligns LOGIN title with STOCKWISE */
+  padding: 30px 40px; /* reduced top padding */
+  border-radius: 20px;
+  width: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.signup-box h2 {
+  color: #6b0033;
+  text-align: left;
+  margin-bottom: 25px;
+  font-weight: 700; /* bold */
+  font-size: 26px;
+}
+
+/* LABELS & INPUTS */
+label {
+  font-size: 12px; /* updated to 15px */
+  color: #6b0033;
+  font-weight: 600;
+  margin-top: 15px; /* increased spacing above label */
+  margin-bottom: 5px; /* spacing between label and input */
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 8px; /* increased padding inside input */
+  margin-top: 0; /* remove extra top margin */
+  margin-bottom: 8px; /* spacing below input */
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+  font-size: 12px; /* unified with label */
+}
+
+/* PASSWORD FIELD */
+.password-container {
+  position: relative;
+}
+
+.password-container input {
+  width: 100%;
+  padding: 8px; /* increased padding inside input */
+  margin-top: 0; /* remove extra top margin */
+  margin-bottom: 8px; /* spacing below input */
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+  font-size: 12px; /* unified with label */
+}
+
+.password-container .eye-icon {
+  position: absolute;
+  top: 40%;
+  right: 11px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+/* FORGOT PASSWORD */
+.forgot {
+  position: absolute;
+  right: 0;
+  top: -18px;
+  font-size: 12px;
+  color: #d64b9a;
+  text-decoration: none;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+.terms-text {
+  text-align: left;
+  font-size: 10px;
+  margin-top: 18px;
+  color: #810947;
+}
+
+.terms-text a {
+  color: #FB70A2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.terms-text a:hover {
+  text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+  width: 100%;
+  background: linear-gradient(to right, #e869d8, #ff7cae);
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 25px;
+  margin-top: 15px;
+  font-weight: 700; /* bold text */
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* SIGN-UP LINK */
+.signup-text {
+  text-align: center;
+  font-size: 10px;
+  margin-top: 18px;
+  color: #810947;
+}
+
+.signup-text a {
+  color: #FB70A2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
